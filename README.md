@@ -7,5 +7,5 @@
 | ปุณ | Secretary, Data & Tester | ชอบลองหาข้อมูลไปทั่วและชอบสังเกต |
 | ป็อบอาย | Project Lead  | ชอบตามงานเพื่อน และกล้าตัดสินใจในทันที |
 
-Project (ต้นข้าว) เป็น Project CO
+Project (ต้นข้าว) เป็น Project CO / 
 เรา Co กับ Air pollution และ Motorcycle
