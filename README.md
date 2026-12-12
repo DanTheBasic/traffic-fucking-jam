@@ -1,3 +1,3 @@
-# TRAFFIC fricking JAM PROJECT
+# TRAFFIC JAM PROJECT
 
-help
+traffic-jam is already taken ;_;
