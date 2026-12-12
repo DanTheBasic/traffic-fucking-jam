@@ -1,1 +1,3 @@
-# traffic-fucking-jam
+# TRAFFIC FUCKING JAM PROJECT
+
+help
