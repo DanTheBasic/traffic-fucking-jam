@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รถติดปะ · ต้นแบบดีไซน์</title>
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<style>
+/* ฟอนต์ TH Sarabun New: ถ้าติดตั้งในเครื่องจะใช้ทันที
+   ถ้าต้องการฝังในเว็บ ให้วางไฟล์ THSarabunNew.ttf ไว้ข้างไฟล์นี้ แล้วเอา comment ออก
+@font-face{font-family:"TH Sarabun New";src:url("THSarabunNew.ttf");font-weight:400}
+@font-face{font-family:"TH Sarabun New";src:url("THSarabun New Bold.ttf");font-weight:700}
+*/
+:root{
+  --asphalt:#2b2f36; --asphalt2:#1f2328; --bus:#f7b500; --board:#23493b; --chalk:#f4f1e6;
+  --paper:#fbf7ea; --ink:#22262d; --margin:#e0605b; --rule:#bcd3e6;
+  --red:#e03a3a; --orange:#f28a1b; --yellow:#f5cf2a; --blue:#2f80ed;
+}
+*{box-sizing:border-box}
+html{font-size:21px}
+body{margin:0;background:#cfd3d8;color:var(--ink);font-family:"TH Sarabun New","THSarabunNew","Sarabun",system-ui,sans-serif;line-height:1.35}
+h1,h2{margin:0;font-weight:700}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 40px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ป้ายโรงเรียน */
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0}
+.sign{background:var(--bus);border:5px solid #1b1b1b;border-radius:14px;padding:6px 22px;box-shadow:0 4px 0 #0003}
+.sign h1{font-size:2.3rem;letter-spacing:.5px;line-height:1.1}
+.sign small{display:block;font-size:.85rem;font-weight:600;border-top:2px solid #1b1b1b;margin-top:2px;padding-top:1px;text-align:center}
+.hdr-meta{flex:1;min-width:200px;color:#3d434d;font-size:.95rem}
+.btn{font:inherit;font-weight:700;cursor:pointer;border:3px solid #1b1b1b;border-radius:12px;background:var(--bus);color:#1b1b1b;padding:6px 18px;text-decoration:none;display:inline-block;box-shadow:0 3px 0 #0003}
+.btn:active{transform:translateY(2px);box-shadow:none}
+
+/* ถนน */
+.road{position:relative;background:var(--asphalt);color:#fff;border-radius:16px 16px 0 0;padding:26px 24px 30px;display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:center;overflow:hidden}
+.road::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--bus) 0 38px,transparent 38px 76px);opacity:.28}
+.road > *{position:relative}
+.post{background:var(--asphalt2);border:3px solid #000;border-radius:34px;padding:12px;display:flex;flex-direction:column;gap:9px;align-items:center;width:92px;margin:auto}
+.lamp{width:64px;height:64px;border-radius:50%;opacity:.15;transition:opacity .4s,box-shadow .4s}
+.lamp.on{opacity:1}
+.l-red{background:var(--red)}.l-orange{background:var(--orange)}.l-yellow{background:var(--yellow)}.l-blue{background:var(--blue)}
+.l-red.on{box-shadow:0 0 30px var(--red)}.l-orange.on{box-shadow:0 0 30px var(--orange)}.l-yellow.on{box-shadow:0 0 30px var(--yellow)}.l-blue.on{box-shadow:0 0 30px var(--blue)}
+.say{background:#0008;border-radius:12px;padding:10px 16px}
+.q{font-size:1.05rem;opacity:.85}
+.big{font-size:clamp(2.6rem,9vw,4.2rem);font-weight:800;line-height:1.05}
+.big.red{color:#ff6b6b}.big.orange{color:#ffa84d}.big.yellow{color:var(--yellow)}.big.blue{color:#6ba8ff}
+.dur{font-size:1.4rem}.dur b{font-size:2.2rem}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:.88rem;opacity:.9}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.zebra{height:26px;background:repeating-linear-gradient(90deg,#f5f5f5 0 34px,var(--asphalt) 34px 64px);border-radius:0 0 16px 16px}
+
+/* กระดานดำ */
+.card{margin-top:22px}
+.board{background:var(--board);color:var(--chalk);border:12px solid #8a5a2b;border-radius:10px;padding:18px 22px;box-shadow:0 5px 0 #0003, inset 0 0 40px #0005}
+.board h2{font-size:1.7rem}
+.board .sub{opacity:.8;font-size:.95rem}
+.verdict{font-size:1.5rem;margin:8px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 14px}
+.fact{border:2px dashed #f4f1e688;border-radius:10px;padding:6px 12px}
+.fact span{display:block;font-size:.9rem;opacity:.8}
+.fact b{font-size:1.6rem}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px;border-bottom:3px solid var(--chalk)}
+.bar{flex:1;border-radius:4px 4px 0 0;min-height:3px}
+.bar.empty{background:#f4f1e633}
+.axis{display:flex;gap:5px;font-size:.8rem;opacity:.85}
+.axis span{flex:1;text-align:center}
+
+/* สมุด */
+.notebook{background:var(--paper);border:2px solid #0002;border-radius:6px 14px 14px 6px;padding:18px 24px 22px 62px;position:relative;box-shadow:0 5px 0 #0002;
+  background-image:linear-gradient(90deg,transparent 46px,var(--margin) 46px 48px,transparent 48px),repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);}
+.notebook::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:14px;background:radial-gradient(circle at 7px 14px,#cfd3d8 6px,#0003 7px,transparent 8px) 0 0/14px 56px}
+.notebook h2{font-size:1.7rem}
+.sub{color:#59606b;font-size:.95rem}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px;margin-top:12px}
+label{display:flex;flex-direction:column;gap:2px;font-weight:700}
+input,select{font:inherit;padding:5px 10px;border:2px solid #22262d;border-radius:8px;background:#fff;color:var(--ink)}
+.full{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#preview{font-weight:700;color:#2a6f3f}
+#msg{margin-top:8px;font-weight:700;min-height:1.4em}
+
+/* แผนที่ */
+.mapbox{background:#fff;border:6px solid var(--bus);border-radius:14px;overflow:hidden;box-shadow:0 5px 0 #0003}
+.mapbox header{padding:8px 14px;background:var(--bus);gap:10px}
+.mapbox h2{font-size:1.5rem}
+iframe{display:block;width:100%;height:340px;border:0}
+.note{margin-top:20px;font-size:.9rem;color:#3d434d;text-align:center}
+.pp{border:2px dashed #f4f1e688;border-radius:12px;padding:10px 14px;margin-top:12px}
+.pp h3{margin:0;font-size:1.3rem}
+.pp .line{margin:2px 0 6px;font-size:1.15rem}
+.pp .bars{height:110px}
+.pp .axis{font-size:.7rem}
+/* ตั้งค่า */
+.gear{font:inherit;font-weight:700;cursor:pointer;border:3px solid #1b1b1b;border-radius:12px;background:#fff;color:#1b1b1b;padding:6px 14px;box-shadow:0 3px 0 #0003;display:flex;align-items:center;gap:6px}
+.gear svg{width:22px;height:22px}
+.panel{position:fixed;top:72px;left:14px;z-index:20;width:min(340px,calc(100vw - 28px));background:var(--paper);border:3px solid #1b1b1b;border-radius:14px;padding:12px 16px 16px;box-shadow:0 6px 0 #0003}
+.panel[hidden]{display:none}
+.panel h2{font-size:1.4rem;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;border-bottom:1px dashed #0004}
+.row small{display:block;color:#59606b;font-size:.85rem;line-height:1.2}
+input.sw{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:30px;padding:0;border-radius:30px;background:#9aa0a8;position:relative;cursor:pointer;border:2px solid #1b1b1b;transition:background .2s}
+input.sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #1b1b1b;transition:left .2s}
+input.sw:checked{background:#2a9d5c}
+input.sw:checked::after{left:26px}
+.panel .btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn.red{background:#e0605b;color:#fff}
+@media(max-width:600px){.road{grid-template-columns:1fr}.notebook{padding-left:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button class="gear" id="gear" aria-expanded="false" aria-controls="panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    ตั้งค่า
+  </button>
+  <div class="sign"><h1>รถติดปะ</h1><small>หน้าโรงเรียน</small></div>
+  <div class="hdr-meta" id="updated">กำลังโหลดข้อมูล…</div>
+  <a class="btn" href="https://maps.app.goo.gl/vEQEjAdEKZpMeGcFA" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+</header>
+
+<div class="panel" id="panel" hidden role="dialog" aria-label="ตั้งค่า">
+  <h2>ตั้งค่า</h2>
+  <div class="row">
+    <label for="sw-auto">อัปเดตข้อมูลอัตโนมัติ<small>อ่านจาก traffic_col ทุก 2 นาที</small></label>
+    <input type="checkbox" class="sw" id="sw-auto" role="switch">
+  </div>
+  <div class="row">
+    <label for="sw-col">เก็บข้อมูลลง traffic_col<small>จันทร์–ศุกร์ · มาส่ง 06:20–07:41 · มารับ 15:00–16:30</small></label>
+    <input type="checkbox" class="sw" id="sw-col" role="switch">
+  </div>
+  <div class="btns">
+    <button class="btn" type="button" id="btn-now">อัปเดตตอนนี้</button>
+    <button class="btn red" type="button" id="btn-reset">รีเซ็ต traffic_col</button>
+  </div>
+  <div class="sub" id="panel-msg" role="status" style="margin-top:8px"></div>
+</div>
+
+<div class="road" aria-live="polite">
+  <div class="post" aria-hidden="true">
+    <div class="lamp l-red" id="lamp-red"></div>
+    <div class="lamp l-orange" id="lamp-orange"></div>
+    <div class="lamp l-yellow" id="lamp-yellow"></div>
+    <div class="lamp l-blue" id="lamp-blue"></div>
+  </div>
+  <div class="say">
+    <div class="q">รถติดไหม</div>
+    <div class="big" id="now-title">…</div>
+    <div class="dur" id="now-time"></div>
+    <div class="legend">
+      <span><i style="background:var(--blue)"></i>โล่ง ไม่เกิน 5 นาที</span>
+      <span><i style="background:var(--yellow)"></i>เริ่มหนาแน่น 5–15 นาที</span>
+      <span><i style="background:var(--orange)"></i>ติด 15–30 นาที</span>
+      <span><i style="background:var(--red)"></i>ติดหนัก 30 นาทีขึ้นไป</span>
+    </div>
+  </div>
+</div>
+<div class="zebra" aria-hidden="true"></div>
+
+<section class="card board">
+  <h2>พรุ่งนี้รถจะติดไหม</h2>
+  <div class="sub" id="pred-basis"></div>
+  <div class="sub">เก็บข้อมูลเฉพาะวันจันทร์–ศุกร์ ช่วงมาส่ง 06:20–07:41 และช่วงมารับ 15:00–16:30</div>
+  <div class="verdict" id="pred-verdict">…</div>
+  <div id="pred-periods"></div>
+</section>
+
+<section class="card notebook">
+  <h2>แจ้งสภาพรถตอนนี้</h2>
+  <div class="sub">ข้อมูลของคุณช่วยให้คำทำนายแม่นขึ้น วันที่บันทึกให้อัตโนมัติ</div>
+  <form id="form">
+    <label>เวลาที่เริ่มรอ (เริ่มติดอยู่ในแถว)
+      <input type="time" name="wait_start" required>
+    </label>
+    <label>เวลาที่มาถึง
+      <input type="time" name="arrive" required>
+    </label>
+    <label>ขนาดรถ
+      <select name="car_size" required>
+        <option value="เล็ก">เล็ก (รถเก๋ง รถคันเล็ก)</option>
+        <option value="ใหญ่">ใหญ่ (รถกระบะ ฯลฯ)</option>
+      </select>
+    </label>
+    <label>จำนวนนักเรียนในรถ
+      <input type="number" name="students" min="0" max="80" required inputmode="numeric" placeholder="เช่น 2">
+    </label>
+    <div class="full"><button class="btn" type="submit">บันทึกข้อมูล</button><span id="preview"></span></div>
+  </form>
+  <div id="msg" role="status"></div>
+</section>
+
+<section class="card mapbox">
+  <header><h2>แผนที่จุดรถติด</h2></header>
+  <iframe title="แผนที่" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    src="https://maps.google.com/maps?q=13.777412,100.762095&z=16&output=embed"></iframe>
+</section>
+
+<div class="note" id="mode-note"></div>
+</div>
+
+<script>
+/* ===== ต้นแบบดีไซน์ (Demo) =====
+   ไฟล์นี้เป็นตัวอย่างหน้าจอสำหรับโชว์ดีไซน์เท่านั้น
+   ใช้ข้อมูลจำลอง ไม่เชื่อมต่อฐานข้อมูล และไม่มี API key ใด ๆ */
+const sb = null; // โหมดตัวอย่าง: ไม่เชื่อมต่อ Supabase
+const $ = id => document.getElementById(id);
+
+/* ช่วงเวลาเก็บข้อมูล (นาทีของวัน เวลาไทย) */
+const PERIODS = [
+  {name:"มาส่ง", from:380, to:461, label:"06:20–07:41"},
+  {name:"มารับ", from:900, to:990, label:"15:00–16:30"}
+];
+let demo = null, colErr = "";
+
+const DEFAULTS = { auto:true };
+let settings = { ...DEFAULTS };
+try{ Object.assign(settings, JSON.parse(localStorage.getItem("rodtit-settings")||"{}")); }catch(e){}
+const saveSettings = () => { try{ localStorage.setItem("rodtit-settings", JSON.stringify(settings)); }catch(e){} };
+let timer = null;
+function applyTimer(){ clearInterval(timer); timer = null; if(settings.auto) timer = setInterval(refresh, 2*60*1000); }
+
+const toMin = s => { const m=/^(\d{1,2}):(\d{2})/.exec(s||""); return m ? (+m[1])*60+(+m[2]) : null; };
+const hhmm = m => { m=((m%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
+const bkk = ts => { const d=new Date(ts); return new Date(d.getTime() + (420 + d.getTimezoneOffset())*60000); };
+const minOfDay = d => d.getHours()*60+d.getMinutes();
+const isWeekday = d => d.getDay()>=1 && d.getDay()<=5;
+const periodAt = m => PERIODS.find(p => m>=p.from && m<=p.to) || null;
+const nSlots = p => Math.floor((p.to-p.from)/10)+1;
+const slotOf = (p,m) => Math.max(0, Math.min(Math.floor((m-p.from)/10), nSlots(p)-1));
+const avg = a => a.length ? a.reduce((s,x)=>s+x,0)/a.length : 0;
+const level = m => m>=30 ? "red" : m>=15 ? "orange" : m>=5 ? "yellow" : "blue";
+const title = {red:"ติดหนักมาก", orange:"ติดพอสมควร", yellow:"เริ่มหนาแน่น", blue:"รถโล่ง"};
+
+/* ระยะเวลารอ (นาที) = เวลาถึง - เวลาที่เริ่มรอ */
+function waitOf(r){
+  const a=toMin(r.arrive), s=toMin(r.wait_start);
+  if(a===null || s===null) return +r.wait || 0;
+  let d=a-s; if(d<0) d+=1440; return d;
+}
+
+function makeDemo(){
+  const user=[], col=[], now=Date.now();
+  const prof={"มาส่ง":[445,30], "มารับ":[940,25]};
+  for(let d=0; d<28; d++){
+    const base=new Date(now - d*86400000);
+    const y=base.getUTCFullYear(), mo=base.getUTCMonth(), da=base.getUTCDate();
+    PERIODS.forEach(p=>{
+      for(let a=p.from; a<=p.to; a+=10){
+        const t=new Date(Date.UTC(y,mo,da,0,a-420));
+        if(t>now || !isWeekday(bkk(t))) continue;
+        const [pk,amp]=prof[p.name];
+        const w=Math.max(0,Math.round(amp*Math.exp(-Math.pow((a-pk)/25,2))+3+Math.random()*6-3));
+        user.push({created_at:t.toISOString(), wait_start:hhmm(a-w), arrive:hhmm(a), car_size:Math.random()<.7?"เล็ก":"ใหญ่", students:1+Math.floor(Math.random()*3)});
+        col.push({created_at:t.toISOString(), period:p.name, avg_wait:Math.max(0,w+Math.round(Math.random()*4-2)), reports:2, avg_students:2});
+      }
+    });
+  }
+  const byNew=(x,y)=>new Date(y.created_at)-new Date(x.created_at);
+  return {user:user.sort(byNew), col:col.sort(byNew)};
+}
+
+async function load(){
+  if(!sb){ if(!demo) demo=makeDemo(); return {user:demo.user, col:demo.col}; }
+  return {user:[], col:[]};
+}
+
+function renderNow(data){
+  const now = Date.now();
+  let rec = data.user.filter(r => now-new Date(r.created_at) < 45*60000).map(waitOf), note = "";
+  if(!rec.length){ const c = data.col.find(r => now-new Date(r.created_at) < 20*60000); if(c) rec=[+c.avg_wait]; }
+  if(!rec.length){ rec = data.user.slice(0,5).map(waitOf); note = " (จากข้อมูลล่าสุด ยังไม่มีรายงานใหม่)"; }
+  const w = Math.round(avg(rec)), lv = level(w);
+  ["red","orange","yellow","blue"].forEach(c => $("lamp-"+c).classList.toggle("on", c===lv));
+  $("now-title").textContent = title[lv];
+  $("now-title").className = "big "+lv;
+  const b = bkk(now), p = isWeekday(b) ? periodAt(minOfDay(b)) : null;
+  $("now-time").innerHTML = (w<=0 ? "ไม่ต้องรอ" : `คาดว่าต้องรอประมาณ <b>${w}</b> นาที`) + note +
+    (p ? ` · ตอนนี้ช่วง${p.name}` : " · ตอนนี้ไม่ใช่ช่วงมาส่ง/มารับ");
+  $("updated").textContent = "อัปเดตล่าสุด "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+" · "+(settings.auto ? "รีเฟรชทุก 2 นาที" : "หยุดอัปเดตอัตโนมัติ");
+}
+
+function renderPrediction(data){
+  const days = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+  const tomorrow = bkk(Date.now()); tomorrow.setDate(tomorrow.getDate()+1);
+  const target = new Date(tomorrow); while(!isWeekday(target)) target.setDate(target.getDate()+1);
+  const dow = target.getDay(), skipped = target.getDate()!==tomorrow.getDate();
+  const when = skipped ? `วัน${days[dow]}หน้า (พรุ่งนี้เป็นวันหยุด)` : "พรุ่งนี้";
+
+  const items = [];
+  data.user.forEach(r => {
+    const d=bkk(r.created_at), m=toMin(r.arrive);
+    if(m===null || !isWeekday(d)) return;
+    const p=periodAt(m); if(p) items.push({dow:d.getDay(), p, s:slotOf(p,m), w:waitOf(r), src:"u"});
+  });
+  data.col.forEach(r => {
+    const d=bkk(r.created_at); if(!isWeekday(d)) return;
+    const m=minOfDay(d), p=PERIODS.find(x=>x.name===r.period) || periodAt(m);
+    if(p) items.push({dow:d.getDay(), p, s:slotOf(p,m), w:+r.avg_wait||0, src:"c"});
+  });
+  const same = items.filter(i=>i.dow===dow);
+  const use = same.length>=10 ? same : items;
+  const nU = use.filter(i=>i.src==="u").length, nC = use.length-nU;
+  $("pred-basis").textContent = `ทำนายสำหรับ${when}${skipped ? "" : " (วัน"+days[dow]+")"} จากข้อมูล${same.length>=10 ? "ทุกวัน"+days[dow]+"ที่ผ่านมา" : "ทุกวันทำการที่ผ่านมา"}: ผู้ใช้แจ้ง ${nU} รายการ + เก็บอัตโนมัติ ${nC} รายการ`;
+
+  let html="", anyBad=false, anyData=false;
+  PERIODS.forEach(p => {
+    const vals=[];
+    for(let s=0; s<nSlots(p); s++){
+      const u=use.filter(i=>i.p===p && i.s===s && i.src==="u").map(i=>i.w);
+      const c=use.filter(i=>i.p===p && i.s===s && i.src==="c").map(i=>i.w);
+      vals.push(u.length&&c.length ? (avg(u)+avg(c))/2 : u.length ? avg(u) : c.length ? avg(c) : null);
+    }
+    const pts = vals.map((w,s)=>({w,s})).filter(x=>x.w!==null);
+    if(!pts.length){ html += `<div class="pp"><h3>${p.name} ${p.label}</h3><div class="line">ยังไม่มีข้อมูลช่วงนี้</div></div>`; return; }
+    anyData = true;
+    const peak = pts.reduce((a,b)=>b.w>a.w?b:a), best = pts.reduce((a,b)=>b.w<a.w?b:a), bad = peak.w>=15;
+    if(bad) anyBad = true;
+    const t = s => hhmm(p.from+s*10), maxW = Math.max(peak.w,1);
+    let bars="", axis="";
+    vals.forEach((w,s) => {
+      bars += w===null ? `<div class="bar empty"></div>` : `<div class="bar" style="height:${Math.max(3,w/maxW*100)}%;background:var(--${level(w)})" title="${t(s)} น. รอ ~${Math.round(w)} นาที"></div>`;
+      axis += `<span>${t(s).replace(/^0/,"")}</span>`;
+    });
+    html += `<div class="pp"><h3>${p.name} ${p.label}</h3>
+      <div class="line">${bad ? "<b>น่าจะติด</b>" : "<b>ไม่ติดมาก</b>"}</div>
+      <div class="facts">
+        <div class="fact"><span>ช่วงที่ติดที่สุด</span><b>${t(peak.s)} น.</b></div>
+        <div class="fact"><span>คาดว่าจะรอประมาณ</span><b>~${Math.round(peak.w)} นาที</b></div>
+        <div class="fact"><span>เวลาที่ควรมา รถน้อยที่สุด</span><b>${bad ? `${t(best.s)} น. (รอ ~${Math.round(best.w)} นาที)` : "มาได้ทุกเวลา"}</b></div>
+      </div>
+      <div class="bars">${bars}</div><div class="axis">${axis}</div></div>`;
+  });
+  $("pred-verdict").innerHTML = !anyData ? "ยังไม่มีข้อมูลพอสำหรับทำนาย" : anyBad ? `<b>${when} รถน่าจะติด</b>` : `<b>${when} รถน่าจะไม่ติดมาก</b>`;
+  $("pred-periods").innerHTML = html;
+}
+
+async function refresh(){
+  try{
+    const data = await load(); renderNow(data); renderPrediction(data);
+    $("mode-note").textContent = "โหมดตัวอย่าง: ต้นแบบดีไซน์ใช้ข้อมูลจำลอง ไม่เชื่อมต่อฐานข้อมูล";
+  }catch(e){ $("updated").textContent = "โหลดข้อมูลไม่สำเร็จ: "+e.message; }
+}
+
+const form = $("form");
+function showPreview(){
+  const s=form.wait_start.value, a=form.arrive.value;
+  $("preview").textContent = (s&&a) ? `รอประมาณ ${waitOf({wait_start:s,arrive:a})} นาที` : "";
+}
+form.wait_start.addEventListener("input",showPreview);
+form.arrive.addEventListener("input",showPreview);
+
+/* ฟอร์มแจ้งสภาพรถ (โหมดตัวอย่าง: บันทึกไว้ในหน่วยความจำ) */
+form.addEventListener("submit", async ev=>{
+  ev.preventDefault();
+  const f = new FormData(form), msg=$("msg");
+  const row = { wait_start:f.get("wait_start"), arrive:f.get("arrive"), car_size:f.get("car_size"), students:+f.get("students") };
+  if(waitOf(row) > 240){ msg.textContent="เวลาที่เริ่มรอกับเวลาถึงห่างกันเกิน 4 ชั่วโมง ลองตรวจเวลาอีกครั้ง"; return; }
+  try{
+    if(!demo) demo=makeDemo();
+    demo.user.unshift({...row, created_at:new Date().toISOString()});
+    msg.textContent = "บันทึกแล้ว ขอบคุณที่ช่วยแจ้งครับ";
+    form.reset(); form.arrive.value = hhmm(minOfDay(new Date())); showPreview(); refresh();
+  }catch(e){ msg.textContent = "บันทึกไม่สำเร็จ: "+e.message; }
+});
+
+function getPin(){
+  let p=null; try{ p=sessionStorage.getItem("rodtit-pin"); }catch(e){}
+  if(!p){ p=prompt("ใส่ PIN ผู้ดูแล"); if(p){ try{ sessionStorage.setItem("rodtit-pin",p); }catch(e){} } }
+  return p;
+}
+const clearPin = () => { try{ sessionStorage.removeItem("rodtit-pin"); }catch(e){} };
+
+(function init(){
+  form.arrive.value = hhmm(minOfDay(new Date()));
+  $("mode-note").textContent = "โหมดตัวอย่าง: ต้นแบบดีไซน์ใช้ข้อมูลจำลอง ไม่เชื่อมต่อฐานข้อมูล";
+
+  const gear=$("gear"), panel=$("panel"), swAuto=$("sw-auto"), swCol=$("sw-col"), pmsg=$("panel-msg");
+  swAuto.checked = settings.auto; swCol.checked = true;
+  const togglePanel = open => { panel.hidden = !open; gear.setAttribute("aria-expanded", open); };
+  gear.addEventListener("click", ev => { ev.stopPropagation(); togglePanel(panel.hidden); });
+  panel.addEventListener("click", ev => ev.stopPropagation());
+  document.addEventListener("click", () => togglePanel(false));
+  document.addEventListener("keydown", ev => { if(ev.key==="Escape") togglePanel(false); });
+
+  swAuto.addEventListener("change", () => {
+    settings.auto = swAuto.checked; saveSettings(); applyTimer();
+    pmsg.textContent = settings.auto ? "เริ่มอัปเดตอัตโนมัติแล้ว" : "หยุดอัปเดตอัตโนมัติแล้ว";
+    if(settings.auto) refresh(); else $("updated").textContent = $("updated").textContent.replace(/·.*$/, "· หยุดอัปเดตอัตโนมัติ");
+  });
+
+  swCol.addEventListener("change", async () => {
+    pmsg.textContent = swCol.checked ? "เปิดการเก็บข้อมูล (โหมดตัวอย่าง)" : "ปิดการเก็บข้อมูล (โหมดตัวอย่าง)";
+  });
+
+  $("btn-now").addEventListener("click", () => { refresh(); pmsg.textContent = "อัปเดตข้อมูลแล้ว"; });
+
+  $("btn-reset").addEventListener("click", async () => {
+    if(!confirm("รีเซ็ต: ล้างข้อมูลจำลองในโหมดตัวอย่าง")) return;
+    if(demo) demo.col = [];
+    settings = { ...DEFAULTS }; saveSettings(); swAuto.checked = settings.auto;
+    form.reset(); form.arrive.value = hhmm(minOfDay(new Date())); $("msg").textContent=""; showPreview();
+    applyTimer(); refresh();
+    pmsg.textContent = "รีเซ็ตข้อมูลจำลองเรียบร้อยแล้ว";
+  });
+
+  refresh(); applyTimer();
+})();
+</script>
+</body>
+</html>
