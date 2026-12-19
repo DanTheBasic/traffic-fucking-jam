@@ -1,10 +1,7 @@
-// GET /api/travel-times
-// คืนข้อมูลเวลาเดินทางทั้งหมด + สถิติรายวัน + สรุปภาพรวม
+// GET /api/travel-times -> backend/handlers/travel-times.ts
 
-import { NextResponse } from "next/server";
-import { getTravelTimeData } from "@/lib/travelStats";
+import { getTravelTimes } from "@/backend/handlers/travel-times";
 
 export async function GET() {
-  const data = getTravelTimeData();
-  return NextResponse.json({ data });
+  return getTravelTimes();
 }

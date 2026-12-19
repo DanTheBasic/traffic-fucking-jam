@@ -1,7 +1,7 @@
 // ข้อมูลเวลาเดินทางจากตารางที่เก็บไว้ (วันที่ออกจากบ้าน -> ถึงโรงเรียน)
 // ใช้เป็นข้อมูลตัวอย่างสำหรับคำนวณสถานะจราจรอัตโนมัติ
 
-import type { TravelTimeRecord } from "@/lib/types";
+import type { TravelTimeRecord } from "@/shared/types";
 
 export const travelTimeRecords: TravelTimeRecord[] = [
   // 12/14/2026

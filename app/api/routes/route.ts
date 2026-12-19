@@ -1,10 +1,7 @@
-// GET /api/routes
-// คืนรายการเส้นทางทั้งหมด พร้อมสถานะรถติดล่าสุดของแต่ละเส้นทาง
+// GET /api/routes -> backend/handlers/routes.ts
 
-import { NextResponse } from "next/server";
-import { getRouteStatuses } from "@/lib/store";
+import { listRoutes } from "@/backend/handlers/routes";
 
 export async function GET() {
-  const routes = getRouteStatuses();
-  return NextResponse.json({ data: routes, count: routes.length });
+  return listRoutes();
 }

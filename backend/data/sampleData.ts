@@ -1,7 +1,7 @@
 // ข้อมูลตัวอย่างสำหรับทดสอบระบบ (ยังไม่ต่อ database)
 // เมื่อต่อ database จริงในอนาคต ให้ย้ายข้อมูลชุดนี้ไปเก็บในฐานข้อมูลแทน
 
-import type { RouteInfo, TrafficReport } from "@/lib/types";
+import type { RouteInfo, TrafficReport } from "@/shared/types";
 
 export const sampleRoutes: RouteInfo[] = [
   {

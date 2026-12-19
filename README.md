@@ -20,13 +20,32 @@ npm install     # ครั้งแรกครั้งเดียว
 npm run dev     # เปิดเซิร์ฟเวอร์พัฒนา
 ```
 
-แล้วเปิดเบราว์เซอร์ไปที่ [http://localhost:3000](http://localhost:3000/design)
+แล้วเปิดเบราว์เซอร์ไปที่ [http://localhost:3000](http://localhost:3000)
 
+- หน้าเว็บหลัก (frontend): <http://localhost:3000>
 - หน้าต้นแบบดีไซน์ (แท็บ design): <http://localhost:3000/design> — ไฟล์ต้นทางอยู่ที่ `design/index.html` (ดูรายละเอียดใน `design/README.md`)
+
+## โครงสร้างโปรเจกต์ (แยก frontend / backend)
+
+```text
+frontend/        ส่วนหน้าเว็บ (UI) — แก้หน้าตา/ข้อความที่นี่
+  home-page.tsx    หน้าเว็บหลักสำหรับบุคลากร
+  globals.css      สไตล์ทั้งหมดของหน้าเว็บ
+backend/         ส่วนหลังบ้าน (ข้อมูล + กติกา + API) — แก้ logic ที่นี่
+  handlers/        ฟังก์ชัน API จริง ๆ (routes, reports, reports-id, travel-times, design)
+  lib/             คำนวณสถานะ/สถิติ/ตรวจสอบข้อมูล (store, travelStats, validation)
+  data/            ข้อมูลตัวอย่างและข้อมูลเวลาเดินทาง
+shared/          ชนิดข้อมูล (types) ที่ frontend กับ backend ใช้ร่วมกัน
+app/             ตัวเชื่อมบาง ๆ ของ Next.js (เสิร์ฟหน้าเว็บ + เปิด route /api/*)
+design/          ต้นแบบดีไซน์ "รถติดปะ" (หน้า /design)
+docs/            เอกสารประกอบ
+```
+
+**หลักการ:** `frontend/` ห้ามอ่านไฟล์ใน `backend/` ตรง ๆ ให้เรียกผ่าน API (`/api/...`) เท่านั้น ส่วน `backend/` ไม่รู้จักหน้าตาเว็บ รู้แค่ข้อมูลที่รับเข้า/ส่งออก ทั้งสองฝั่งใช้ชนิดข้อมูลร่วมจาก `shared/`
 
 ## API (backend)
 
-ใช้ Next.js Route Handlers ข้อมูลเก็บใน memory จากไฟล์ `data/sampleData.ts` และข้อมูลเวลาเดินทางจาก `data/travelTimeData.ts` (ยังไม่ต่อ database และไม่มี API key)
+backend ทำงานเป็น Next.js Route Handlers ข้อมูลเก็บใน memory จากไฟล์ `backend/data/sampleData.ts` และข้อมูลเวลาเดินทางจาก `backend/data/travelTimeData.ts` (ยังไม่ต่อ database และไม่มี API key)
 
 | Method | URL | คำอธิบาย |
 | -- | -- | -- |
@@ -41,7 +60,7 @@ npm run dev     # เปิดเซิร์ฟเวอร์พัฒนา
 
 ### สถานะอัตโนมัติจากเวลาเดินทาง
 
-ระบบคำนวณสถานะจากเวลาเดินทางเฉลี่ย (ออกจากบ้าน → ถึงโรงเรียน) โดยข้อมูลอยู่ใน `data/travelTimeData.ts` (26 เที่ยว วันที่ 14, 15, 17 และ 18 ธ.ค. 2026)
+ระบบคำนวณสถานะจากเวลาเดินทางเฉลี่ย (ออกจากบ้าน → ถึงโรงเรียน) โดยข้อมูลอยู่ใน `backend/data/travelTimeData.ts` (26 เที่ยว วันที่ 14, 15, 17 และ 18 ธ.ค. 2026)
 
 | เวลาเดินทางเฉลี่ย | สถานะ |
 | -- | -- |
