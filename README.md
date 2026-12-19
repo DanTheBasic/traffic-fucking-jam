@@ -20,7 +20,7 @@ npm install     # ครั้งแรกครั้งเดียว
 npm run dev     # เปิดเซิร์ฟเวอร์พัฒนา
 ```
 
-แล้วเปิดเบราว์เซอร์ไปที่ <http://localhost:3000>
+แล้วเปิดเบราว์เซอร์ไปที่ <[http://localhost:3000](http://localhost:3000/design)>
 
 - หน้าต้นแบบดีไซน์ (แท็บ design): <http://localhost:3000/design> — ไฟล์ต้นทางอยู่ที่ `design/index.html` (ดูรายละเอียดใน `design/README.md`)
 
