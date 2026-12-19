@@ -1,13 +1,13 @@
 // คำนวณสถิติและสถานะรถติดจากข้อมูลเวลาเดินทาง
 
-import { travelTimeRecords } from "@/data/travelTimeData";
+import { travelTimeRecords } from "@/backend/data/travelTimeData";
 import type {
   CongestionLevel,
   DailyTravelStat,
   TravelSummary,
   TravelTimeData,
   TravelTimeRecord,
-} from "@/lib/types";
+} from "@/shared/types";
 
 /**
  * เกณฑ์แบ่งระดับจากเวลาเดินทาง (นาที)

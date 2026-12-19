@@ -1,8 +1,10 @@
-// GET    /api/reports/:id  -> ดูรายงาน 1 รายการ
-// DELETE /api/reports/:id  ->  ลบรายงาน 1 รายการ
+// GET    /api/reports/:id -> backend/handlers/reports-id.ts (findReport)
+// DELETE /api/reports/:id -> backend/handlers/reports-id.ts (deleteReportById)
 
-import { NextResponse } from "next/server";
-import { deleteReport, getReportById } from "@/lib/store";
+import {
+  deleteReportById,
+  findReport,
+} from "@/backend/handlers/reports-id";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -10,22 +12,10 @@ interface RouteContext {
 
 export async function GET(_request: Request, context: RouteContext) {
   const { id } = await context.params;
-  const report = getReportById(id);
-
-  if (!report) {
-    return NextResponse.json({ error: "ไม่พบรายงานนี้" }, { status: 404 });
-  }
-
-  return NextResponse.json({ data: report });
+  return findReport(id);
 }
 
 export async function DELETE(_request: Request, context: RouteContext) {
   const { id } = await context.params;
-  const deleted = deleteReport(id);
-
-  if (!deleted) {
-    return NextResponse.json({ error: "ไม่พบรายงานนี้" }, { status: 404 });
-  }
-
-  return NextResponse.json({ data: deleted });
+  return deleteReportById(id);
 }

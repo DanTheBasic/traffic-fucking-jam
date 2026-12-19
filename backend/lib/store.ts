@@ -1,14 +1,14 @@
 // ที่เก็บข้อมูลชั่วคราวใน memory (ยังไม่ต่อ database)
 // ข้อมูลจะหายทุกครั้งที่ปิดเซิร์ฟเวอร์ ซึ่งเหมาะกับช่วงทดสอบเท่านั้น
 
-import { sampleReports, sampleRoutes } from "@/data/sampleData";
+import { sampleReports, sampleRoutes } from "@/backend/data/sampleData";
 import type {
   CongestionLevel,
   NewReportInput,
   RouteInfo,
   RouteStatus,
   TrafficReport,
-} from "@/lib/types";
+} from "@/shared/types";
 
 interface Store {
   routes: RouteInfo[];

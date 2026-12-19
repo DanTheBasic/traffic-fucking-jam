@@ -1,7 +1,7 @@
 // ตรวจสอบข้อมูลที่ frontend ส่งเข้ามาก่อนบันทึก
 
-import { CONGESTION_LEVELS } from "@/lib/types";
-import type { CongestionLevel, NewReportInput } from "@/lib/types";
+import { CONGESTION_LEVELS } from "@/shared/types";
+import type { CongestionLevel, NewReportInput } from "@/shared/types";
 
 export type ValidationResult =
   | { ok: true; value: NewReportInput }
